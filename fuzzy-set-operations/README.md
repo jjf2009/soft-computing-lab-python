@@ -1,31 +1,24 @@
-# Fuzzy Set Operations
+# Fuzzy Set Operations & Relational Compositions
 
-**Soft Computing Lab — Experiment 5: Operations on fuzzy sets.**
+## Overview
+This module implements core operations and fuzzy relational compositions on discrete fuzzy sets where elements have continuous membership values $\mu(x) \in [0, 1]$.
 
-`main.py` implements the standard operations on fuzzy sets, where each element has
-a **membership degree** in `[0, 1]` rather than a crisp in/out membership. A fuzzy
-set is stored as a `{element: membership}` dictionary.
+## Mathematical Operations
+1. **Union ($A \cup B$)**: $\mu_{A \cup B}(x) = \max(\mu_A(x), \mu_B(x))$
+2. **Intersection ($A \cap B$)**: $\mu_{A \cap B}(x) = \min(\mu_A(x), \mu_B(x))$
+3. **Complement ($\bar{A}$)**: $\mu_{\bar{A}}(x) = 1 - \mu_A(x)$
+4. **Difference ($A - B$)**: $\mu_{A - B}(x) = \min(\mu_A(x), 1 - \mu_B(x))$
+5. **Algebraic Sum ($A \oplus B$)**: $\mu_A(x) + \mu_B(x) - \mu_A(x)\mu_B(x)$
+6. **Algebraic Product ($A \cdot B$)**: $\mu_A(x) \cdot \mu_B(x)$
+7. **Bounded Sum**: $\min(1, \mu_A(x) + \mu_B(x))$
 
-## Operations
+## Fuzzy Compositions
+- **Max-Min Composition ($R \circ S$)**:
+  $$(R \circ S)(i, j) = \max_k \min(R(i, k), S(k, j))$$
+- **Max-Product Composition**:
+  $$(R \circ S)(i, j) = \max_k (R(i, k) \cdot S(k, j))$$
 
-| Operation | Definition |
-|---|---|
-| Union `A ∪ B` | `max(μA(x), μB(x))` |
-| Intersection `A ∩ B` | `min(μA(x), μB(x))` |
-| Complement `Ā` | `1 − μA(x)` |
-| Difference `A − B` | `min(μA(x), 1 − μB(x))` |
-
-## Run
-
+## Execution
 ```bash
-python3 main.py
+python fuzzy-set-operations/main.py
 ```
-
-Runs the operations on two sample fuzzy sets `A` and `B` and prints each result in
-`membership/element` notation.
-
-## Notes
-
-These use the classic Zadeh operators (max/min). Fuzzy sets generalise crisp sets:
-when every membership is `0` or `1`, the operations reduce to ordinary set union,
-intersection, and complement.

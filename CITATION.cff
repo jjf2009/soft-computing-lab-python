@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you utilize this repository for research, coursework, or benchmarking, please cite it as below."
+authors:
+  - family-names: "Furtado"
+    given-names: "Jared"
+title: "Soft Computing Lab: Neural Networks, Fuzzy Logic, Metaheuristics, and Drainage Optimization"
+version: 1.0.0
+date-released: 2026-11-26
+url: "https://github.com/jjf2009/soft-computing-lab-python"
+keywords:
+  - "soft computing"
+  - "neural networks"
+  - "fuzzy logic"
+  - "genetic algorithm"
+  - "particle swarm optimization"
+  - "pyswmm"
+  - "nsga-ii"
+  - "moea-d"

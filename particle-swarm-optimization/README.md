@@ -1,36 +1,30 @@
-# Particle Swarm Optimization
+# Particle Swarm Optimization (PSO)
 
-**Soft Computing Lab — Experiment 8: Particle Swarm Optimization to solve an
-optimization problem.**
+## Overview
+This module demonstrates stochastic population-based optimization modeled after coordinated collective behavior (flocking).
 
-`main.py` minimises the sphere function `f(x) = Σ xᵢ²` (optimum `0` at the origin)
-with PSO, a swarm-intelligence method inspired by flocking. Each particle is a
-candidate solution that flies through the search space guided by its own best
-find and the swarm's best find.
+## Dynamics
+Each particle updates its velocity vector and position at discrete step $t$:
 
-## Velocity update
+$$v_i(t+1) = w \cdot v_i(t) + c_1 r_1 (p_{\text{best}, i} - x_i(t)) + c_2 r_2 (g_{\text{best}} - x_i(t))$$
+$$x_i(t+1) = x_i(t) + v_i(t+1)$$
 
-For each particle and dimension:
+- $w$: Inertia weight regulating momentum.
+- $c_1$: Cognitive acceleration coefficient.
+- $c_2$: Social swarm attraction coefficient.
+- $r_1, r_2 \sim U(0, 1)$: Uniform stochastic factors.
 
-```
-v ← w·v + c1·r1·(pbest − x) + c2·r2·(gbest − x)
-x ← x + v
-```
+## Included Benchmarks
+1. **Multidimensional Sphere Minimization (`main.py`)**:
+   $$f(x) = \sum_{j=1}^D x_j^2 \quad \text{optimum at origin } (0, 0)$$
+2. **1D Multimodal Maximization (`main2.py`)**:
+   $$f(x) = x \cdot \sin(10\pi x) + 2$$
 
-- `w` — inertia (keeps momentum)
-- `c1` — cognitive pull toward the particle's own best (`pbest`)
-- `c2` — social pull toward the global best (`gbest`)
-- `r1, r2` — fresh random numbers each step
-
-## Run
-
+## Execution
 ```bash
-python3 main.py
+# Run 2D Sphere minimization
+python particle-swarm-optimization/main.py
+
+# Run 1D multimodal maximization
+python particle-swarm-optimization/main2.py
 ```
-
-Prints the global best fitness and position periodically as the swarm converges.
-
-## Notes
-
-Swarm size, iterations, and the coefficients `w, c1, c2` are constants at the top
-of the file. PSO needs no gradient — only the objective value.
